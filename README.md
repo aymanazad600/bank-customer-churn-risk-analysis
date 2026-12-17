@@ -1,114 +1,47 @@
-# Bank Customer Churn & Risk analysis
+# Bank customer churn
 
-## Project Overview
+**Which customer group should a retention team investigate first?** I compared complaints, product use and credit scores across 115,640 customer records using MySQL, Python and Power BI.
 
-This project analyzes banking customer churn using SQL, Python, and Power BI. The goal is to identify customer churn drivers, build a simple churn risk scoring system, and provide business recommendations for customer retention.
+Of the 14,094 customers who left, **8,359 had at least seven complaints**. I would start by reviewing how those complaints were handled and testing a follow-up programme.
 
-The project simulates a real banking analytics workflow: data cleaning, data quality checks, SQL analysis, Python validation, dashboard development, and executive reporting.
+[Power BI overview](screenshots/page_1_executive_summary.png) · [SQL queries](sql/02_churn_kpi_analysis.sql) · [Python analysis](python/01_python_churn_risk_analysis.py) · [Data checks](report/data_quality_summary.md)
 
-## Business Problem
+## Findings
 
-Customer churn is a major issue for banks because losing existing customers can reduce long-term revenue, product usage, and customer lifetime value. This project investigates which customer characteristics are associated with churn and how the bank can identify high-risk customers before they leave.
+The overall churn rate was **12.19%**. Customers with seven or more complaints had an observed churn rate 15.77 percentage points above those with two or fewer.
 
-## Tools Used
+| Complaints | Customers | Customers who left | Churn rate |
+| :--- | ---: | ---: | ---: |
+| 0–2 | 31,656 | 1,329 | 4.20% |
+| 3–6 | 42,134 | 4,406 | 10.46% |
+| 7 or more | 41,850 | 8,359 | 19.97% |
 
-* Excel
-* SQL / MySQL
-* Python / Pandas
-* Power BI
-* GitHub
+[Complaint groups](data/analysis_outputs/complaint_group_summary.csv) · [Product counts](data/analysis_outputs/product_engagement_summary.csv) · [Credit bands](data/analysis_outputs/credit_score_summary.csv)
 
-## Dataset
+### Where a small pilot could start
 
-The dataset contains banking customer records with demographic, financial, product, complaint, and churn information.
+I assigned one point each for seven or more complaints, a credit score below 580 and two or fewer products. Of the 8,502 customers meeting all three criteria, 2,941 left (34.59%). The **two-point group** had a lower rate (20.47%) but the highest number of departures (7,394). That distinction matters when deciding how much outreach the team can handle.
 
-Cleaned datasets were created for:
+The [score](data/analysis_outputs/risk_tier_summary.csv) describes patterns in this dataset. It has no out-of-sample validation. Before using it operationally, I would verify that the indicators were recorded before departure, check for unfair effects and compare a service follow-up pilot with a control group. These data alone cannot establish why a customer left.
 
-* Dashboard analysis
-* Modeling/analytical use
-* Summary outputs
+## Explore the report
 
-Sensitive or unnecessary personal fields were excluded from cleaned analytical datasets.
+[Executive summary](screenshots/page_1_executive_summary.png) · [Customer groups](screenshots/page_2_risk_driver_deep_dive.png) · [Risk tiers](screenshots/page_3_risk_tier_action_plan.png) · [Recommendations](screenshots/page_4_business_recommendations.png) · [Power BI file](dashboard/bank_customer_retention_dashboard.pbix)
 
-## Key Metrics
+<details>
+<summary><strong>Reproduce the analysis</strong></summary>
 
-| Metric                |   Value |
-| --------------------- | ------: |
-| Total Customers       | 115,640 |
-| Churned Customers     |  14,094 |
-| Non-Churned Customers | 101,546 |
-| Churn Rate            |  12.19% |
+1. From the repository root, run the commands below in a Python environment. They regenerate five [summary tables](data/analysis_outputs/) from the [cleaned dashboard data](data/cleaned_dashboard_data.csv).
+2. Alternatively, open the [notebook](python/01_python_churn_risk_analysis.ipynb) from the repository root or the Python folder and run the cells in order.
+3. For the SQL analysis, import the dashboard CSV into MySQL as `bank_churn_db.cleaned_dashboard_data`, preserving the headers. Select that database, run the [quality checks](sql/01_data_quality_checks.sql), then run the [group comparisons](sql/02_churn_kpi_analysis.sql).
 
-## Key Findings
-
-### 1. Complaint Risk
-
-Customers with high complaint volume churn at 19.97%, compared with 4.20% for low-complaint customers. High-complaint customers are approximately 4.75 times more likely to churn.
-
-### 2. Credit Score Risk
-
-Poor-credit customers churn at 17.26%, compared with 3.84% for excellent-credit customers. This suggests credit score is a strong churn-risk indicator.
-
-### 3. Product Engagement
-
-Customers with only one product churn at 20.87%, while customers with five products churn at 4.40%. This suggests deeper product engagement is associated with stronger retention.
-
-### 4. Risk Scoring System
-
-A simple risk scoring system was created using:
-
-* Complaint volume
-* Credit score
-* Number of products
-
-| Risk Level    | Customers | Churned Customers | Churn Rate |
-| ------------- | --------: | ----------------: | ---------: |
-| High Risk     |     8,502 |             2,941 |     34.59% |
-| Medium Risk   |    36,119 |             7,394 |     20.47% |
-| Low Risk      |    49,392 |             3,552 |      7.19% |
-| Very Low Risk |    21,627 |               207 |      0.96% |
-
-High-risk customers churn at 34.59%, while very-low-risk customers churn at only 0.96%.
-
-## Dashboard Pages
-
-1. Executive Summary
-2. Risk Driver Deep Dive
-3. Risk Tier Action Plan
-4. Business Recommendations
-
-## Business Recommendations
-
-The bank should prioritize high-risk customers for retention actions. Recommended actions include:
-
-* Immediate complaint resolution for customers with 7+ complaints
-* Cross-sell and onboarding campaigns for single-product customers
-* Use poor credit score as a churn-risk warning signal
-* Relationship manager outreach for high-risk customers
-* Monitor churn risk by complaint level, credit score, and product engagement
-
-## Repository Structure
-
-```text
-data/
-dashboard/
-python/
-report/
-screenshots/
-sql/
+```bash
+python -m pip install pandas
+python python/01_python_churn_risk_analysis.py
 ```
 
-## Project Notes and Limitations
+The [data notes](data/README.md) describe the Botswana Bank Customer Churn files. Churn dates and reasons describe events after departure and are excluded from the three-point score. The published workflow starts at the cleaned CSV stage.
 
-* This dataset was selected because it contains diverse banking-related features, including customer demographics, income, credit score, outstanding loans, product usage, complaints, churn reason, and churn status. This made it suitable for SQL analysis, Python validation, and Power BI dashboard development.
-* The raw dataset was large, so the file was stored in compressed format on GitHub. Cleaned datasets and summary output files were created separately to make the project easier to analyze and use in Power BI.
-* This version of the project focuses on churn patterns, risk groups, and business recommendations. Outlier treatment was not deeply optimized in the first version. Future improvements could include outlier analysis for income, balance, credit score, and outstanding loans before advanced modeling.
+</details>
 
-## Project Status
-
-Completed Version 1.0 — End-to-end banking churn analytics project using Excel, SQL, Python, Power BI, and GitHub.
-
-## Resources Used
-
-Web search, AI tools, and online documentation were used for research, learning, troubleshooting, and technical reference.
-
+[SQL findings](report/sql_insights_summary.md) · [More projects by Ayman Azad](https://github.com/aymanazad600)

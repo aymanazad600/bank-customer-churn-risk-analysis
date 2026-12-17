@@ -2,8 +2,8 @@ import pandas as pd
 from pathlib import Path
 
 
-# Updated to use your new Desktop path
-file_path = "/Users/ayman/Desktop/cleaned_dashboard_data.csv"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+file_path = DATA_DIR / "cleaned_dashboard_data.csv"
 
 df = pd.read_csv(file_path)
 df.head()
@@ -164,7 +164,7 @@ risk_tier_summary = (
 print(risk_tier_summary.to_string(index=False))
 
 
-output_dir = Path("data/analysis_outputs")
+output_dir = DATA_DIR / "analysis_outputs"
 output_dir.mkdir(parents=True, exist_ok=True)
 complaint_group_summary.to_csv(output_dir / "complaint_group_summary.csv", index=False)
 credit_summary.to_csv(output_dir / "credit_score_summary.csv", index=False)
