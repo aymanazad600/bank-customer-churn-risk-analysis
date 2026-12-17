@@ -6,6 +6,8 @@ Of the 14,094 customers who left, **8,359 had at least seven complaints**. I wou
 
 [Power BI overview](screenshots/page_1_executive_summary.png) · [SQL queries](sql/02_churn_kpi_analysis.sql) · [Python analysis](python/01_python_churn_risk_analysis.py) · [Data checks](report/data_quality_summary.md)
 
+![Power BI overview of churn by complaint frequency, number of products, risk tier and credit score.](screenshots/page_1_executive_summary.png)
+
 ## Findings
 
 The overall churn rate was **12.19%**. Customers with seven or more complaints had an observed churn rate 15.77 percentage points above those with two or fewer.
@@ -26,7 +28,7 @@ The [score](data/analysis_outputs/risk_tier_summary.csv) describes patterns in t
 
 ## Explore the report
 
-[Executive summary](screenshots/page_1_executive_summary.png) · [Customer groups](screenshots/page_2_risk_driver_deep_dive.png) · [Risk tiers](screenshots/page_3_risk_tier_action_plan.png) · [Recommendations](screenshots/page_4_business_recommendations.png) · [Power BI file](dashboard/bank_customer_retention_dashboard.pbix)
+[Executive summary](screenshots/page_1_executive_summary.png) · [Customer groups](screenshots/page_2_risk_driver_deep_dive.png) · [Risk tiers](screenshots/page_3_risk_tier_action_plan.png) · [Pilot design](screenshots/page_4_business_recommendations.png) · [Power BI file](dashboard/bank_customer_retention_dashboard.pbix)
 
 <details>
 <summary><strong>Reproduce the analysis</strong></summary>
