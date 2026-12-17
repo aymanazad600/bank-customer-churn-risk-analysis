@@ -1,19 +1,19 @@
-# Power BI report pages
+# Bank customer churn
 
-[Read the analysis](../README.md) · [Download the Power BI report](../dashboard/bank_customer_retention_dashboard.pbix)
+[Read the analysis](../README.md) · [Power BI report](../dashboard/bank_customer_retention_dashboard.pbix)
 
-## Overview
+## Customer overview
 
-![Customer totals and churn rates by risk tier, complaints, number of products and credit score.](page_1_executive_summary.png)
+![Churn by complaint history, product count, risk tier and credit score.](page_1_executive_summary.png)
 
 ## Customer groups
 
-![Report filters, combined risk groups, reported reasons and churn rates by complaint count.](page_2_risk_driver_deep_dive.png)
+![Reported reasons for leaving, complaints and combinations of indicators.](page_2_risk_driver_deep_dive.png)
 
-## Risk tiers
+## Churn rate and number of departures
 
-![Counts and recorded churn rates across four risk groups.](page_3_risk_tier_action_plan.png)
+![Comparison of churn rates and customer counts across the four tiers.](page_3_risk_tier_action_plan.png)
 
-## Pilot design
+## Customers with two indicators
 
-![Follow-up ideas to evaluate in a pilot.](page_4_business_recommendations.png)
+![Three mutually exclusive groups account for 7,394 departures among 36,119 customers.](page_4_business_recommendations.png)

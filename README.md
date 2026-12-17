@@ -1,34 +1,32 @@
 # Bank customer churn
 
-**Which customer group should a retention team investigate first?** I compared complaints, product use and credit scores across 115,640 customer records using MySQL, Python and Power BI.
+**The highest-risk group accounted for just one in five departures.** In a study of 115,640 bank customers, I found that a much larger group with a lower churn rate accounted for more than half of all departures.
 
-Of the 14,094 customers who left, **8,359 had at least seven complaints**. I would start by reviewing how those complaints were handled and testing a follow-up programme.
+[Power BI report](dashboard/bank_customer_retention_dashboard.pbix) · [SQL queries](sql/02_churn_kpi_analysis.sql) · [Python analysis](python/01_python_churn_risk_analysis.py)
 
-[Power BI overview](screenshots/page_1_executive_summary.png) · [SQL queries](sql/02_churn_kpi_analysis.sql) · [Python analysis](python/01_python_churn_risk_analysis.py) · [Data checks](report/data_quality_summary.md)
+## What changed across customer groups?
 
-![Power BI overview of churn by complaint frequency, number of products, risk tier and credit score.](screenshots/page_1_executive_summary.png)
+Of the 115,640 customers, 14,094 left. I used MySQL and Python to compare that overall churn rate of **12.19%** with the rates for customers who differed in complaint history, product use and credit score.
 
-## Findings
+![Power BI overview showing total departures and churn rates by complaint history, product count, risk tier and credit score.](screenshots/page_1_executive_summary.png)
 
-The overall churn rate was **12.19%**. Customers with seven or more complaints had an observed churn rate 15.77 percentage points above those with two or fewer.
+*Figure 1. Churn rose from 4.20% among customers with at most two complaints to 19.97% among those with seven or more.*
 
-| Complaints | Customers | Customers who left | Churn rate |
-| :--- | ---: | ---: | ---: |
-| 0–2 | 31,656 | 1,329 | 4.20% |
-| 3–6 | 42,134 | 4,406 | 10.46% |
-| 7 or more | 41,850 | 8,359 | 19.97% |
+## Why the ranking changes
 
-[Complaint groups](data/analysis_outputs/complaint_group_summary.csv) · [Product counts](data/analysis_outputs/product_engagement_summary.csv) · [Credit bands](data/analysis_outputs/credit_score_summary.csv)
+I gave each customer one point for each of three indicators — at least seven complaints, a credit score below 580 and no more than two products. Then I compared both the rate of churn within each group and its share of the bank’s total departures.
 
-### Where a small pilot could start
+![The group with three indicators has the highest churn rate. The group with two indicators has more than four times as many customers.](screenshots/page_3_risk_tier_action_plan.png)
 
-I assigned one point each for seven or more complaints, a credit score below 580 and two or fewer products. Of the 8,502 customers meeting all three criteria, 2,941 left (34.59%). The **two-point group** had a lower rate (20.47%) but the highest number of departures (7,394). That distinction matters when deciding how much outreach the team can handle.
+*Figure 2. Of those with all three indicators, 2,941 left. Among customers with two indicators, 7,394 left.*
 
-The [score](data/analysis_outputs/risk_tier_summary.csv) describes patterns in this dataset. It has no out-of-sample validation. Before using it operationally, I would verify that the indicators were recorded before departure, check for unfair effects and compare a service follow-up pilot with a control group. These data alone cannot establish why a customer left.
+The two-point group made up **31.23% of customers and 52.46% of departures**. The same pattern held [within that group](screenshots/page_4_business_recommendations.png). The largest of its three subgroups had the lowest churn rate and still accounted for the most departures.
 
-## Explore the report
+## What the data can tell us
 
-[Executive summary](screenshots/page_1_executive_summary.png) · [Customer groups](screenshots/page_2_risk_driver_deep_dive.png) · [Risk tiers](screenshots/page_3_risk_tier_action_plan.png) · [Pilot design](screenshots/page_4_business_recommendations.png) · [Power BI file](dashboard/bank_customer_retention_dashboard.pbix)
+To investigate where customers left in the greatest numbers, I would start with the two-point group. To study unusually high departure rates, I would look at customers with all three indicators. These comparisons describe past behaviour. Establishing causes or predicting future departures would require dated observations and a separate validation sample.
+
+[Customer groups](screenshots/page_2_risk_driver_deep_dive.png) · [Group counts](data/analysis_outputs/risk_profile_summary.csv) · [Risk tiers](data/analysis_outputs/risk_tier_summary.csv) · [Data quality](report/data_quality_summary.md)
 
 <details>
 <summary><strong>Reproduce the analysis</strong></summary>
@@ -43,7 +41,6 @@ python python/01_python_churn_risk_analysis.py
 ```
 
 The [data notes](data/README.md) describe the Botswana Bank Customer Churn files. Churn dates and reasons describe events after departure and are excluded from the three-point score. The published workflow starts at the cleaned CSV stage.
-
 </details>
 
-[SQL findings](report/sql_insights_summary.md) · [More projects by Ayman Azad](https://github.com/aymanazad600)
+[Ayman Azad · All projects](https://github.com/aymanazad600)
