@@ -30,3 +30,5 @@ Target variable: Churn Flag
 The dataset is clean overall. There are no duplicate customer IDs and no missing values in the key analytical columns. Churn Reason and Churn Date should be used only for dashboard and business explanation, not for predictive modeling, because they create data leakage.
 
 Personal fields such as names, address, and contact information were excluded from the cleaned analytical datasets.
+
+[Return to methods](../README.md#methods-and-files) · [Case study](../README.md)
