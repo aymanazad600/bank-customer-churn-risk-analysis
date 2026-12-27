@@ -1,42 +1,26 @@
-# SQL Insights Summary
+# Complaints and customer departures
 
-## 1. Overall Churn
-The dataset contains 115,640 customers. Out of these, 14,094 customers churned and 101,546 customers did not churn. The overall churn rate is 12.19%.
+Of 115,640 customers, **14,094 left** (12.19%). These comparisons describe the sample. They cannot establish why someone left.
 
-## 2. Complaint Risk
-Complaint volume appears to be one of the strongest churn indicators. Customers with no complaints have a churn rate of 2.98%, while customers with 10 complaints have a churn rate of 23.58%.
-Customers with high complaint volume have a churn rate of 19.97%, compared with 4.20% for low-complaint customers. This means high-complaint customers are approximately 4.75 times more likely to churn.
+## What stood out?
 
-## 3. Credit Score Risk
-Poor-credit customers show the highest churn rate at 17.26%, compared with 3.84% for excellent-credit customers. This suggests credit score is a strong churn-risk indicator.
-However, average balance and outstanding loans are similar across credit groups, so balance and loan amount alone do not appear to explain churn in this analysis.
+| Customer history | Share who left |
+| :--- | ---: |
+| 0–2 complaints | 4.20% |
+| 7 or more complaints | 19.97% |
+| One product | 20.87% |
+| Five products | 4.40% |
 
-## 4. Product Engagement
-Product engagement is strongly related to churn. Customers with only one product have a churn rate of 20.87%, compared with 4.40% for customers with five products.
-This suggests that deeper product relationships may improve retention, and single-product customers should be targeted for cross-sell or engagement campaigns.
+## Did customers blame poor service?
 
-## 5. Combined Risk Profile
-Customers with high complaints, poor credit, and low product engagement have the highest churn rate at 34.59%.
-In contrast, customers with low/medium complaints, non-poor credit, and high product engagement churn at only 0.96%.
-This means the highest-risk customers are about 36 times more likely to churn.
+Among customers who left, **25.65%** of those with seven or more complaints cited service issues (2,144 of 8,359). Among those with fewer than seven complaints, **24.92%** cited service issues (1,429 of 5,735).
 
-## 6. Risk Tier System
-The churn risk scoring system successfully separates customers into clear risk tiers:
-| Risk Level    | Customers | Churned Customers | Churn Rate |
-| ------------- | --------: | ----------------: | ---------: |
-| High Risk     |     8,502 |             2,941 |     34.59% |
-| Medium Risk   |    36,119 |             7,394 |     20.47% |
-| Low Risk      |    49,392 |             3,552 |      7.19% |
-| Very Low Risk |    21,627 |               207 |      0.96% |
-This shows that complaints, poor credit score, and low product engagement together create a strong churn-risk profile.
+The groups differed in how often people left. They gave similar answers about service issues. A useful next step would be to check whether customers had to contact the bank repeatedly about the same unresolved problem.
 
-## 7. Business Recommendations
-The bank should prioritize the 8,502 high-risk customers for immediate retention action.
+## How to check the figures
 
-Recommended actions include:
+The [SQL queries](../sql/02_churn_kpi_analysis.sql) cover complaints, customer segments, gender and departure counts. The [Python summaries](../data/analysis_outputs/) cover products, credit scores and combinations of the three signs.
 
-* Resolve complaints quickly for high-complaint customers.
-* Target single-product customers with cross-sell or engagement campaigns.
-* Use poor credit score as a churn-risk warning signal.
-* Assign relationship manager outreach to high-risk customers.
-* Build a dashboard to monitor churn risk by complaint level, credit score, and product engagement.
+To check the service comparison, filter the [customer file](../data/cleaned_dashboard_data.csv) to customers who left. Split them at seven complaints. Within each group, divide the number reporting `Service Issues` by all departures in that group.
+
+[Back to the case study](../README.md)
