@@ -1,5 +1,7 @@
-# Customer retention report
+# Bank customer churn · Power BI
 
-[Open the report file](bank_customer_retention_dashboard.pbix) in Power BI Desktop or [browse the four report pages](../screenshots/README.md). To refresh a local copy, check the data source settings against the [cleaned CSV](../data/cleaned_dashboard_data.csv).
+[View all four pages](../screenshots/README.md) or [download the report](bank_customer_retention_dashboard.pbix) for Power BI Desktop.
 
-[Return to the findings](../README.md#findings)
+To refresh the report, point the data source to the [cleaned customer file](../data/cleaned_dashboard_data.csv).
+
+[Back to the case study](../README.md)
