@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="394" viewBox="0 0 1040 394" role="img" aria-labelledby="title desc">
+<title id="title">Who left the bank?</title><desc id="desc">The highest departure rate was 34.59% in the three-sign group. The two-sign group had the most departures, 7,394.</desc>
+<rect width="1040" height="394" rx="16" fill="#f2f7f7"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#143444">
+<g font-size="23" font-weight="600"><text x="30" y="47">Signs</text><text x="133" y="47">Customers</text><text x="321" y="47">Share who left</text><text x="682" y="47">Number who left</text></g>
+<g transform="translate(0 71)"><rect width="986" height="59" x="27" fill="white" rx="7"/><g font-size="23"><text x="57" y="38">3</text><text x="247" y="38" text-anchor="end">8,502</text>
+<rect x="321" y="19" width="193.704" height="22" rx="3" fill="#006b5b"/><text x="626" y="38" text-anchor="end" font-weight="700">34.59%</text>
+<rect x="682" y="19" width="82.348" height="22" rx="3" fill="#98b8ce"/><text x="989" y="38" text-anchor="end" font-weight="400">2,941</text></g></g>
+<g transform="translate(0 137)"><rect width="986" height="59" x="27" fill="white" rx="7"/><g font-size="23"><text x="57" y="38">2</text><text x="247" y="38" text-anchor="end">36,119</text>
+<rect x="321" y="19" width="114.63199999999999" height="22" rx="3" fill="#91bfb8"/><text x="626" y="38" text-anchor="end" font-weight="400">20.47%</text>
+<rect x="682" y="19" width="207.032" height="22" rx="3" fill="#205689"/><text x="989" y="38" text-anchor="end" font-weight="700">7,394</text></g></g>
+<g transform="translate(0 203)"><rect width="986" height="59" x="27" fill="white" rx="7"/><g font-size="23"><text x="57" y="38">1</text><text x="247" y="38" text-anchor="end">49,392</text>
+<rect x="321" y="19" width="40.264" height="22" rx="3" fill="#91bfb8"/><text x="626" y="38" text-anchor="end" font-weight="400">7.19%</text>
+<rect x="682" y="19" width="99.456" height="22" rx="3" fill="#98b8ce"/><text x="989" y="38" text-anchor="end" font-weight="400">3,552</text></g></g>
+<g transform="translate(0 269)"><rect width="986" height="59" x="27" fill="white" rx="7"/><g font-size="23"><text x="57" y="38">0</text><text x="247" y="38" text-anchor="end">21,627</text>
+<rect x="321" y="19" width="5.3759999999999994" height="22" rx="3" fill="#91bfb8"/><text x="626" y="38" text-anchor="end" font-weight="400">0.96%</text>
+<rect x="682" y="19" width="5.796" height="22" rx="3" fill="#98b8ce"/><text x="989" y="38" text-anchor="end" font-weight="400">207</text></g></g>
+<text x="32" y="369" font-size="21" fill="#415e68">Each customer appears once. Percentages use the customer count in each row.</text></g></svg>
