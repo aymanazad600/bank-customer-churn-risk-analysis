@@ -1,35 +1,41 @@
 # Bank customer churn
 
-**The highest-risk group accounted for just one in five departures.** In a study of 115,640 bank customers, I found that a much larger group with a lower churn rate accounted for more than half of all departures.
+**14,094 customers left. Where should the bank look first?**
 
-[Power BI report](dashboard/bank_customer_retention_dashboard.pbix) · [SQL queries](sql/02_churn_kpi_analysis.sql) · [Python analysis](python/01_python_churn_risk_analysis.py)
-
-## What changed across customer groups?
-
-Of the 115,640 customers, 14,094 left. I used MySQL and Python to compare that overall churn rate of **12.19%** with the rates for customers who differed in complaint history, product use and credit score.
-
-![Power BI overview showing total departures and churn rates by complaint history, product count, risk tier and credit score.](screenshots/page_1_executive_summary.png)
-
-*Figure 1. Churn rose from 4.20% among customers with at most two complaints to 19.97% among those with seven or more.*
+I compared 115,640 customer records in a simulated banking case study. One group had the highest percentage of customers leaving. A different group accounted for **more than half of all departures**.
 
 ## Why the ranking changes
 
-I gave each customer one point for each of three indicators — at least seven complaints, a credit score below 580 and no more than two products. Then I compared both the rate of churn within each group and its share of the bank’s total departures.
+I counted how many of these three signs each customer had.
 
-![The group with three indicators has the highest churn rate. The group with two indicators has more than four times as many customers.](screenshots/page_3_risk_tier_action_plan.png)
+- **Complaints** — seven or more
+- **Products** — only one or two
+- **Credit score** — below 580
 
-*Figure 2. Of those with all three indicators, 2,941 left. Among customers with two indicators, 7,394 left.*
+![Of 8,502 customers with all three signs, 2,941 left. Of 36,119 with two signs, 7,394 left.](screenshots/customer-departures.svg)
 
-The two-point group made up **31.23% of customers and 52.46% of departures**. The same pattern held [within that group](screenshots/page_4_business_recommendations.png). The largest of its three subgroups had the lowest churn rate and still accounted for the most departures.
+**Three signs** · About 35 in every 100 customers left. That was the highest rate.
 
-## What the data can tell us
+**Two signs** · About 20 in every 100 left. This group was over four times larger, so it accounted for **7,394 departures**.
 
-To investigate where customers left in the greatest numbers, I would start with the two-point group. To study unusually high departure rates, I would look at customers with all three indicators. These comparisons describe past behaviour. Establishing causes or predicting future departures would require dated observations and a separate validation sample.
+## Where I’d start
 
-[Customer groups](screenshots/page_2_risk_driver_deep_dive.png) · [Group counts](data/analysis_outputs/risk_profile_summary.csv) · [Risk tiers](data/analysis_outputs/risk_tier_summary.csv) · [Data quality](report/data_quality_summary.md)
+I’d start with the two-sign group. Within it, the largest number of departures came from customers who held one or two products and had a credit score below 580. **2,990 of them left.**
+
+My next step would be to compare their reasons for leaving with those of other customers. The figures alone can’t tell us what would have kept them at the bank.
+
+## Power BI overview
+
+![Power BI shows how often customers left by complaint count, number of products, credit score and number of signs.](screenshots/page_1_executive_summary.png)
+
+[View all four dashboard pages](screenshots/README.md) · [What customers said about service](report/sql_insights_summary.md)
 
 <details>
-<summary><strong>Reproduce the analysis</strong></summary>
+<summary><strong>Methods, project files and instructions</strong></summary>
+
+I used MySQL for data checks and customer comparisons, Python to group customers, and Power BI to display the results. Each sign counts once. The score describes past departures and has not been tested as a forecast.
+
+[Power BI file](dashboard/bank_customer_retention_dashboard.pbix) · [Python script](python/01_python_churn_risk_analysis.py) · [Group counts](data/analysis_outputs/risk_profile_summary.csv) · [Data quality](report/data_quality_summary.md)
 
 1. From the repository root, run the commands below in a Python environment. They regenerate five [summary tables](data/analysis_outputs/) from the [cleaned dashboard data](data/cleaned_dashboard_data.csv).
 2. Alternatively, open the [notebook](python/01_python_churn_risk_analysis.ipynb) from the repository root or the Python folder and run the cells in order.
